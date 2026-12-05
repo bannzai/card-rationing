@@ -1,7 +1,10 @@
 name: CI
 
+# ゲームの部分の PR ではマージを待たせないため、PR ごとには自動で動かさず、動作確認の時に手で起動する
+# (`gh workflow run ci.yml --ref <ブランチ>`。決まりは AGENTS.md「検証方法」)。main への push の実行はマージを待たせず、
+# setup-godot のキャッシュをすべてのブランチから使えるデフォルトブランチに作るため残す
 on:
-  pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
 

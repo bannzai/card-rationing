@@ -1,7 +1,10 @@
 name: CI
 
+# ゲームの部分の PR ではマージを待たせないため、PR ごとには自動で動かさず、動作確認の時に手で起動する
+# (`gh workflow run ci.yml --ref <ブランチ>`。決まりは AGENTS.md「検証方法」)。main への push の実行はマージを待たせず、
+# setup-godot のキャッシュをすべてのブランチから使えるデフォルトブランチに作るため残す
 on:
-  pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -131,7 +134,7 @@ jobs:
   # 描画付きの検証。headless の check / selfcheck / integration では見た目の崩れを検出できないため、
   # Xvfb + Mesa llvmpipe (ソフトウェア GL) 上で代表画面の撮影・起動の録画・戦略 bot が 1 幕を通して遊ぶテストプレイの
   # 録画を行い artifact に残す。
-  # PR を開いた agent は artifact をダウンロードして PNG と mp4 を目視してから完了報告する (AGENTS.md「検証方法」)
+  # ブランチで手で起動した agent は artifact をダウンロードして PNG と mp4 を目視してから完了報告する (AGENTS.md「検証方法」)
   screenshot-and-movie:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

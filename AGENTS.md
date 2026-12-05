@@ -10,8 +10,8 @@
 
 ビルド・Godot の起動 (headless を含む)・描画付きの撮影・ブラウザでの動作確認は、開発マシンの負荷を避けるため、このマシンでは実行せず外部のマシンに任せる。本リポジトリは public のため GitHub Actions のランナー (`.github/workflows/ci.yml`) を使う。Web エクスポートをブラウザで確かめる時は webtunnel skill (GitHub Actions の Linux ランナー上の Chromium)、iOS 版を作った時は simtunnel (ios-simulator skill) を使う。private リポジトリへ変える場合は、描画・ブラウザ・シミュレーターを伴う動作確認を Devin のセッションで行う (devin-macos-e2e skill)。
 
-- このマシンで実行してよいのは `make lint` (gdlint) だけ。ユーザーが明示的に頼んだ時と、人が遊んで確かめる `make run` (= 引数なしの `make`。人が手で動作確認するための入口で、検査・テストは含まず CI が行う) はこの限りでない
-- 変更は push して PR を開き、CI の結果で成否を判断する。`gh pr checks <PR 番号> --watch` で完了を待ち、失敗したら `gh run view <run ID> --log-failed` と artifact `card-rationing-check-logs` の `tmp/*.log` を読む
+- このマシンで実行してよいのは `make lint` (gdlint) だけ。ユーザーが明示的に頼んだ時と、人が遊んで確かめる `make run` (= 引数なしの `make`。人が手で動作確認するための入口で、検査・テストは含まない) はこの限りでない
+- `ci.yml` は PR ごとには自動で動かない (ゲームの PR をビルドとテストの完了で待たせないため。main への push では動く)。agent は変更を push した後、毎回 `gh workflow run ci.yml --ref <ブランチ>` で手で起動し、`gh run list --workflow ci.yml --branch <ブランチ> --event workflow_dispatch --commit "$(git rev-parse HEAD)" --limit 1` で push した commit の run ID を得て (起動の直後は一覧に出るまで数秒かかるため、空なら数秒おいて取り直す) `gh run watch <run ID> --exit-status` で完了を待ち、その結果で成否を判断して、実行した run と結果を PR 本文に書く。失敗したら `gh run view <run ID> --log-failed` と artifact `card-rationing-check-logs` の `tmp/*.log` を読む
 - 見た目の確認は artifact `card-rationing-screenshot-and-movie` を `gh run download <run ID> -n card-rationing-screenshot-and-movie -D tmp/artifact` で取得し、PNG と、mp4 の末尾のフレーム (`ffmpeg -sseof -1 -i tmp/artifact/movie.mp4 -frames:v 1 tmp/artifact/movie-last.png`) を目視してから完了報告する。戦闘・地図・報酬などランの流れを変えた時は、同じ artifact の `playtest.mp4` と `playtest-*.png` も目視する
 
 各 target の内容と成功条件 (CI が実行する。`GODOT` 未指定時の既定は macOS の `/Applications/Godot.app/Contents/MacOS/Godot`、CI では Linux バイナリを渡す):

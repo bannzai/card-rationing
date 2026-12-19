@@ -130,7 +130,7 @@ screenshot: import
 
 # 操作を伴わない起動〜メインシーン表示を Movie Maker モードで録画して mp4 にする (起動直後の描画崩れ・真っ黒を
 # 検出する。headless は dummy レンダラで落ちるため描画付きで起動する)。真っ黒な動画を成功と誤認しないよう、
-# 終了 1 秒前のフレームの輝度平均 (Y。limited range のため真っ黒 = 16) が 32 以上であることも検査する
+# 最後のフレームの輝度平均 (Y。limited range のため真っ黒 = 16) が 32 以上であることも検査する
 movie: import
 	rm -f $(LOG_DIR)/movie.avi $(LOG_DIR)/movie.mp4
 	"$(GODOT)" $(ENGINE_LOG) --path . $(WINDOWED_FLAGS) --write-movie $(LOG_DIR)/movie.avi --fixed-fps 30 --quit-after $(MOVIE_FRAMES) > $(LOG_DIR)/movie.log 2>&1; \
@@ -139,8 +139,8 @@ movie: import
 	! grep -E '$(LOG_ERROR_PATTERN)' $(LOG_DIR)/movie.log | grep -v $(WINDOWED_LOG_NOISE) | grep -q .
 	ffmpeg -loglevel error -y -i $(LOG_DIR)/movie.avi -c:v libx264 -pix_fmt yuv420p $(LOG_DIR)/movie.mp4
 	rm -f $(LOG_DIR)/movie.avi
-	ffmpeg -v error -sseof -1 -i $(LOG_DIR)/movie.mp4 -frames:v 1 -vf signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=- -f null - \
-	  | awk -F= '/YAVG/ { found = 1; exit ($$2 >= 32) ? 0 : 1 } END { if (!found) exit 1 }'
+	ffmpeg -v error -sseof -1 -i $(LOG_DIR)/movie.mp4 -vf signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=- -f null - \
+	  | awk -F= '/YAVG/ { last = $$2 } END { if (last == "") exit 1; exit (last >= 32) ? 0 : 1 }'
 
 # 「状況で使い分ける」戦略 bot が 1 幕を通して遊ぶテストプレイを Movie Maker モードで録画して mp4 にし、地図・戦闘・
 # 契約の祠・ボス戦の時点の静止画 tmp/playtest-*.png を書き出す (中身は scripts/dev/playtest.gd)。録画と静止画は

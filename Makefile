@@ -1,6 +1,6 @@
 # Sigilbound の検証・ビルド入口。target 命名は ~/.claude/rules/makefile-target-naming.md に従う
 # (`build-<対象>` = エクスポートだけ。`run` = エディタなしでの起動)。
-# このマシンで実行してよい target は AGENTS.md「検証方法」を参照 (Godot を起動する target は CI で実行する)。
+# 各 target の内容と成功条件は AGENTS.md「検証方法」を参照。
 #
 # GODOT は Godot 4.7 の実行ファイル。macOS ローカルの既定値は /Applications/Godot.app。CI では
 # make の引数 (`make check GODOT=<Linux バイナリのパス>`) で Linux バイナリを渡す。

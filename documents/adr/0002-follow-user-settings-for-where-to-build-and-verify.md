@@ -13,7 +13,7 @@ Accepted (2026-12-19)。[0001](0001-godot-gdscript-steam-desktop-no-backend.md) 
 ## Decision
 
 - ビルド・テスト・Godot の起動・撮影・ブラウザでの動作確認をどのマシンで動かすかを、このリポジトリの文書で決めない。ユーザー設定 (`~/.claude/CLAUDE.md`、verify skill の「実行場所の判定」、ゲームのリポジトリの rule `~/.claude/documents/rules/game-repositories-skip-ci-and-noncritical-reviews.md`) に従う
-- AGENTS.md の「検証方法」には、このリポジトリに固有の入口 (Makefile の target と成功条件、`ci.yml` の手での起動と run の特定、artifact の取り出し方) だけを書く
+- AGENTS.md の「検証方法」には、このリポジトリに固有の入口 (Makefile の target と成功条件、`ci.yml` の手での起動と run の特定、artifact の取り出し方) と、どのマシンで動かしても要る起動・検査の条件 (`--log-file`・`--quit-after`・ログの検査・`.uid` / `.import` の commit) だけを書く
 - レンダラを GL Compatibility にすること (0001 の Decision) は変えない。CI の Xvfb + llvmpipe で描画できることは、GitHub Actions で検証する時の前提として残る
 
 ## Consequences

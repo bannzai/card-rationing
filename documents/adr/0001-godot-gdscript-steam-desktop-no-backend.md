@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted。Context の「ビルド・描画付きの検証は GitHub Actions で行う」(検証の実行場所) は [0002](0002-follow-user-settings-for-where-to-build-and-verify.md) で置き換えた (2026-12-19)
 
 ## Context
 

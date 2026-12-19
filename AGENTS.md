@@ -12,7 +12,7 @@
 
 - Godot を起動せずに実行できる検査は `make lint` (gdlint) だけ。`make run` (= 引数なしの `make`) は人が遊んで確かめる入口で、検査・テストは含まない
 - GitHub Actions を使う時: `ci.yml` は PR ごとには自動で動かない (ゲームの PR をビルドとテストの完了で待たせないため。main への push では動く)。変更を push した後、`gh workflow run ci.yml --ref <ブランチ>` で手で起動し、`gh run list --workflow ci.yml --branch <ブランチ> --event workflow_dispatch --commit "$(git rev-parse HEAD)" --limit 1` で push した commit の run ID を得て (起動の直後は一覧に出るまで数秒かかるため、空なら数秒おいて取り直す) `gh run watch <run ID> --exit-status` で完了を待ち、その結果で成否を判断して、実行した run と結果を PR 本文に書く。失敗したら `gh run view <run ID> --log-failed` と artifact `card-rationing-check-logs` の `tmp/*.log` を読む
-- 見た目は、どこで撮った時も、スクリーンショットの PNG と `movie.mp4` の末尾のフレーム (`ffmpeg -sseof -1 -i <movie.mp4 のパス> -frames:v 1 tmp/movie-last.png`) を目視してから完了報告する。GitHub Actions で撮った時は artifact `card-rationing-screenshot-and-movie` を `gh run download <run ID> -n card-rationing-screenshot-and-movie -D tmp/artifact` で取得する。戦闘・地図・報酬などランの流れを変えた時は、`playtest.mp4` と `playtest-*.png` も目視する
+- 見た目は、どこで撮った時も、スクリーンショットの PNG と `movie.mp4` の末尾のフレーム (`ffmpeg -sseof -1 -i <movie.mp4 のパス> -update 1 tmp/movie-last.png`) を目視してから完了報告する。GitHub Actions で撮った時は artifact `card-rationing-screenshot-and-movie` を `gh run download <run ID> -n card-rationing-screenshot-and-movie -D tmp/artifact` で取得する。戦闘・地図・報酬などランの流れを変えた時は、`playtest.mp4` と `playtest-*.png` も目視する
 
 各 target の内容と成功条件 (`GODOT` 未指定時の既定は macOS の `/Applications/Godot.app/Contents/MacOS/Godot`、CI では Linux バイナリを渡す):
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (2026-12-19)。[0001](0001-godot-gdscript-steam-desktop-no-backend.md) の Context の「ビルド・描画付きの検証は GitHub Actions で行う」を置き換える
+Accepted (2026-12-19)。[0001](0001-godot-gdscript-steam-desktop-no-backend.md) の Context の「ビルド・描画付きの検証は GitHub Actions で行う」と Consequences の「検証は Linux ランナーで完結し、開発マシンで Godot を起動しなくてよい」を置き換える
 
 ## Context
 
